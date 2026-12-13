@@ -1,0 +1,551 @@
+{
+  "input": "D:\\thanhtuyen\\HCI\\model landmark dynamic\\hmi-asl-model-api\\dataset\\raw\\test\\J_test\\tuyen2.mp4",
+  "input_type": "video",
+  "target_label": "J",
+  "template_cache": {
+    "path": "D:\\thanhtuyen\\HCI\\model landmark dynamic\\hmi-asl-model-api\\dataset\\jz_templates\\jz_planar_j_new.npz",
+    "available": true,
+    "reused": true,
+    "labels": [
+      "J"
+    ],
+    "preprocessing": {
+      "handedness_normalized": true,
+      "coordinate_system": "unmirrored_image_axes"
+    },
+    "training_report": "D:\\thanhtuyen\\HCI\\model landmark dynamic\\hmi-asl-model-api\\dataset\\jz_templates\\jz_planar_j_new.report.json"
+  },
+  "detection": {
+    "label": "J",
+    "status": "ok",
+    "confidence": null,
+    "detector_version": "jz-1",
+    "learner_feedback": [],
+    "planar_reference_score": 100.0,
+    "score": 71.3,
+    "passed": null,
+    "error": {
+      "status": "needs_review",
+      "passed": null,
+      "issue_counts": {
+        "handshape": 17,
+        "orientation": 2,
+        "trajectory": 1,
+        "trajectory_shape": 1
+      },
+      "primary_issue": "i1",
+      "warnings": [
+        "template.uncalibrated",
+        "template.insufficient_signers"
+      ]
+    },
+    "feedback_mode": "reference_only",
+    "reference_signer_count": 0,
+    "margin": null,
+    "closest_label": {
+      "label": "J",
+      "score": 71.3
+    },
+    "components": {
+      "handshape": {
+        "score": 71.9
+      },
+      "orientation": {
+        "score": 58.5
+      },
+      "trajectory": {
+        "score": 74.5
+      }
+    },
+    "primary_issue": "i1",
+    "issues": [
+      {
+        "code": "handshape.index_mcp_angle_deviation",
+        "priority": 1.0,
+        "severity": "major",
+        "phase": "end",
+        "input_frames": [
+          49,
+          61
+        ],
+        "params": {
+          "expected": 87.6388,
+          "actual": 29.9072,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 44,
+        "id": "i1"
+      },
+      {
+        "code": "handshape.index_pinky_distance_deviation",
+        "priority": 1.0,
+        "severity": "major",
+        "phase": "start",
+        "input_frames": [
+          0,
+          10
+        ],
+        "params": {
+          "expected": 1.1788,
+          "actual": 1.6249,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 0,
+        "id": "i2"
+      },
+      {
+        "code": "orientation.finger_dir_cos_deviation",
+        "priority": 1.0,
+        "severity": "major",
+        "phase": "middle",
+        "input_frames": [
+          0,
+          18
+        ],
+        "params": {
+          "expected": 0.1781,
+          "actual": 0.6514,
+          "unit": "unitless"
+        },
+        "cause_group": "orientation",
+        "template_step": 19,
+        "id": "i3"
+      },
+      {
+        "code": "handshape.thumb_pinky_distance_deviation",
+        "priority": 0.992,
+        "severity": "major",
+        "phase": "start",
+        "input_frames": [
+          0,
+          10
+        ],
+        "params": {
+          "expected": 1.0008,
+          "actual": 1.5004,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 0,
+        "id": "i4"
+      },
+      {
+        "code": "handshape.middle_ring_distance_deviation",
+        "priority": 0.935,
+        "severity": "major",
+        "phase": "start",
+        "input_frames": [
+          0,
+          26
+        ],
+        "params": {
+          "expected": 0.2308,
+          "actual": 0.0133,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 13,
+        "id": "i5"
+      },
+      {
+        "code": "handshape.middle_mcp_angle_deviation",
+        "priority": 0.889,
+        "severity": "major",
+        "phase": "end",
+        "input_frames": [
+          49,
+          61
+        ],
+        "params": {
+          "expected": 99.3845,
+          "actual": 25.4382,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 44,
+        "id": "i6"
+      },
+      {
+        "code": "handshape.index_pinky_angle_deviation",
+        "priority": 0.857,
+        "severity": "major",
+        "phase": "end",
+        "input_frames": [
+          44,
+          61
+        ],
+        "params": {
+          "expected": 55.1385,
+          "actual": 133.4186,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 44,
+        "id": "i7"
+      },
+      {
+        "code": "handshape.index_pip_inner_angle_deviation",
+        "priority": 0.832,
+        "severity": "major",
+        "phase": "start",
+        "input_frames": [
+          1,
+          6
+        ],
+        "params": {
+          "expected": 20.0243,
+          "actual": 52.9617,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 2,
+        "id": "i8"
+      },
+      {
+        "code": "handshape.index_ring_distance_deviation",
+        "priority": 0.788,
+        "severity": "major",
+        "phase": "start",
+        "input_frames": [
+          0,
+          24
+        ],
+        "params": {
+          "expected": 0.3973,
+          "actual": 0.1928,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 0,
+        "id": "i9"
+      },
+      {
+        "code": "handshape.thumb_pinky_angle_deviation",
+        "priority": 0.723,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          4,
+          21
+        ],
+        "params": {
+          "expected": 94.2599,
+          "actual": 169.5773,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 11,
+        "id": "i10"
+      },
+      {
+        "code": "handshape.ring_mcp_angle_deviation",
+        "priority": 0.705,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          0,
+          21
+        ],
+        "params": {
+          "expected": 22.6902,
+          "actual": 65.3806,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 6,
+        "id": "i11"
+      },
+      {
+        "code": "handshape.index_pinky_spread_angle_deviation",
+        "priority": 0.703,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          0,
+          4
+        ],
+        "params": {
+          "expected": 38.7689,
+          "actual": 59.0111,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 0,
+        "id": "i12"
+      },
+      {
+        "code": "handshape.index_pip_angle_deviation",
+        "priority": 0.697,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          1,
+          4
+        ],
+        "params": {
+          "expected": 16.7355,
+          "actual": 40.361,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 2,
+        "id": "i13"
+      },
+      {
+        "code": "trajectory.index_tip_dy_from_start_deviation",
+        "priority": 0.68,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          25,
+          29
+        ],
+        "params": {
+          "expected": 0.2459,
+          "actual": 0.0181,
+          "unit": "palm_lengths"
+        },
+        "cause_group": "trajectory",
+        "template_step": 9,
+        "id": "i14"
+      },
+      {
+        "code": "handshape.index_dip_angle_deviation",
+        "priority": 0.632,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          1,
+          7
+        ],
+        "params": {
+          "expected": 172.4391,
+          "actual": 154.2461,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 3,
+        "id": "i15"
+      },
+      {
+        "code": "handshape.wrist_middle_distance_deviation",
+        "priority": 0.589,
+        "severity": "moderate",
+        "phase": "end",
+        "input_frames": [
+          49,
+          61
+        ],
+        "params": {
+          "expected": 1.1977,
+          "actual": 0.7945,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 44,
+        "id": "i16"
+      },
+      {
+        "code": "jz.signed_turn_radians_low",
+        "priority": 0.56,
+        "severity": "moderate",
+        "phase": "whole",
+        "input_frames": [
+          0,
+          61
+        ],
+        "params": {
+          "expected": -5.417,
+          "actual": -9.7707,
+          "unit": "radians"
+        },
+        "cause_group": "trajectory_shape",
+        "id": "i17"
+      },
+      {
+        "code": "handshape.wrist_index_distance_deviation",
+        "priority": 0.558,
+        "severity": "moderate",
+        "phase": "end",
+        "input_frames": [
+          49,
+          61
+        ],
+        "params": {
+          "expected": 1.2788,
+          "actual": 0.8556,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 44,
+        "id": "i18"
+      },
+      {
+        "code": "handshape.middle_pip_inner_angle_deviation",
+        "priority": 0.551,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          0,
+          3
+        ],
+        "params": {
+          "expected": 23.3201,
+          "actual": 44.75,
+          "unit": "degree"
+        },
+        "cause_group": "handshape",
+        "template_step": 0,
+        "id": "i19"
+      },
+      {
+        "code": "orientation.finger_dir_sin_deviation",
+        "priority": 0.55,
+        "severity": "moderate",
+        "phase": "middle",
+        "input_frames": [
+          12,
+          18
+        ],
+        "params": {
+          "expected": -0.9788,
+          "actual": -0.7587,
+          "unit": "unitless"
+        },
+        "cause_group": "orientation",
+        "template_step": 19,
+        "id": "i20"
+      },
+      {
+        "code": "handshape.wrist_ring_distance_deviation",
+        "priority": 0.546,
+        "severity": "moderate",
+        "phase": "start",
+        "input_frames": [
+          3,
+          10
+        ],
+        "params": {
+          "expected": 0.5581,
+          "actual": 0.8923,
+          "unit": "palm_ratio"
+        },
+        "cause_group": "handshape",
+        "template_step": 6,
+        "id": "i21"
+      }
+    ],
+    "strengths": [],
+    "measurements": {
+      "corner_count": 2,
+      "path_length_palm": 4.76901882416988,
+      "duration_seconds": 2.0385815315315314,
+      "orientation_reference": "image_axes"
+    },
+    "quality": {
+      "coverage": {
+        "dominant_hand_present": 1.0
+      },
+      "warnings": [
+        "template.uncalibrated",
+        "template.insufficient_signers"
+      ]
+    }
+  },
+  "features": {
+    "version": "jz_dual_fingertip_trajectory_v5",
+    "preprocessing": {
+      "handedness": "Right",
+      "image_mirrored": false
+    },
+    "handshape_shape": [
+      45,
+      40
+    ],
+    "orientation_shape": [
+      45,
+      4
+    ],
+    "orientation_reference": "image",
+    "input_frames": [
+      0,
+      61
+    ],
+    "duration_seconds": 2.0385815315315314,
+    "hand_coverage": 1.0,
+    "interpolated_frames": 0,
+    "unobserved_frames": [],
+    "movement": {
+      "index": {
+        "trajectory_shape": [
+          45,
+          2
+        ],
+        "corner_count": 5,
+        "path_length_palm": 1.5803950783124738,
+        "signed_turn_radians": -1.5858758883494033,
+        "absolute_turn_radians": 16.102806088828995,
+        "endpoint": [
+          -0.8108119470907313,
+          -0.3784467558932554
+        ]
+      },
+      "pinky": {
+        "trajectory_shape": [
+          45,
+          2
+        ],
+        "corner_count": 2,
+        "path_length_palm": 4.76901882416988,
+        "signed_turn_radians": -9.770739853959656,
+        "absolute_turn_radians": 12.75057734727388,
+        "endpoint": [
+          0.7941609341667442,
+          0.6383677983385003
+        ]
+      }
+    }
+  },
+  "landmark_json": "D:\\thanhtuyen\\HCI\\model landmark dynamic\\hmi-asl-model-api\\testing\\test_JZ\\test_JZ_output\\J_tuyen2.error_detection.landmarks.json",
+  "scoring_window": {
+    "finger": "pinky",
+    "landmark_index": 20,
+    "input_frames": [
+      0,
+      61
+    ],
+    "timestamp_ms": [
+      0.0,
+      2038.5815315315315
+    ],
+    "frames_before": 0,
+    "frames_after": 12
+  },
+  "feedback": {
+    "label": "J",
+    "status": "ok",
+    "feedback_mode": "reference_only",
+    "score": 100.0,
+    "learner_feedback": [],
+    "quality": {
+      "coverage": {
+        "dominant_hand_present": 1.0
+      },
+      "warnings": [
+        "template.uncalibrated",
+        "template.insufficient_signers"
+      ]
+    }
+  },
+  "timing_review": {
+    "reference_steps": [
+      0,
+      25,
+      44
+    ],
+    "reference_step_count": 45,
+    "displayed_rhythm_warnings": []
+  }
+}

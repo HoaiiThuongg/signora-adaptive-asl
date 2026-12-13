@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+/* Older browsers can drop Tailwind v4 colors because they are defined in OKLCH. */
+@supports not (color: oklch(50% 0.1 90)) {
+  .study-shell {
+    color-scheme: dark;
+    background-color: #060a17;
+    color: #f1f5f9;
+  }
+
+  .study-shell .text-amber-100 { color: #fef3c7; }
+  .study-shell .text-amber-200 { color: #fde68a; }
+  .study-shell .text-slate-200 { color: #e2e8f0; }
+  .study-shell .text-slate-300 { color: #cbd5e1; }
+  .study-shell .text-rose-100 { color: #ffe4e6; }
+  .study-shell .text-rose-200 { color: #fecdd3; }
+  .study-shell .text-sky-200 { color: #bae6fd; }
+  .study-shell .text-emerald-200 { color: #a7f3d0; }
+
+  .study-shell .study-primary {
+    background-color: #fde68a;
+    color: #020617;
+  }
+
+  .study-shell .study-secondary,
+  .study-shell .study-input {
+    border-color: #475569;
+    color: #f1f5f9;
+  }
+
+  .study-shell .study-input { background-color: #020617; }
+}
+
+.landing-main {
+  gap: clamp(0.65rem, 2svh, 1.5rem);
+  padding-block: clamp(0.75rem, 3svh, 2.5rem);
+}
+
+.landing-stage {
+  width: clamp(0px, calc(100vw - 2rem), 29rem);
+  height: clamp(11rem, 34svh, 20rem);
+}
+
+.landing-stage canvas {
+  display: block;
+}
+
+.practice-camera {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 54svh;
+  min-height: 11rem;
+}
+
+.level3-guide {
+  margin-top: 0.75rem;
+  background: rgba(30, 27, 46, 0.93);
+  border: 2px solid rgba(251, 191, 36, 0.26);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  color: #fff8f0;
+}
+.level3-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.level3-badge {
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+.level3-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+.level3-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.25);
+  cursor: pointer;
+}
+.level3-dot.active {
+  background: #fde68a;
+}
+.level3-body {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+.level3-guide .level3-canvas {
+  position: static;
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  background: #14101f;
+  flex-shrink: 0;
+}
+.level3-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+/* Hoạt ảnh bàn tay hoạt hình (chữ cái có tư thế mẫu): to hơn khung xương cũ. */
+.level3-guide .level3-canvas.level3-pose {
+  width: 180px;
+  height: 180px;
+}
+.level3-pause {
+  margin-left: auto;
+  border: 1px solid rgba(255, 248, 240, 0.35);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.level3-step-btn {
+  all: unset;
+  display: block; /* để số thứ tự bước nằm ở dòng đầu khi câu dài xuống dòng */
+  cursor: pointer;
+}
+.level3-step-btn:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.level3-steps {
+  margin: 0;
+  list-style: decimal;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.level3-step {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+/* Bước đang chạy trong hoạt ảnh tay mẫu. */
+.level3-step.active {
+  opacity: 1;
+  color: #fde68a;
+}
+.level3-note {
+  font-weight: 400;
+  opacity: 0.8;
+  font-size: 0.8rem;
+}
+.level3-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+.level3-controls .level3-pause {
+  margin-left: 0;
+}
+.level3-pause.active {
+  background: #fde68a;
+  color: #0f172a;
+  border-color: #fde68a;
+  font-weight: 700;
+}
+.level3-step-bar {
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.16);
+  overflow: hidden;
+}
+.level3-step-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: #fde68a;
+  transition: width 0.08s linear;
+}
+.level3-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #fde68a;
+}
+.level3-hint-box {
+  margin: 0.35rem 0 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(253, 230, 138, 0.1);
+  border: 1px solid rgba(253, 230, 138, 0.3);
+  font-size: 0.85rem;
+  color: #fde68a;
+}
+
+@media (max-width: 440px) {
+  .level3-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .level3-guide .level3-canvas {
+    align-self: center;
+  }
+}
+
+.compare-panel h3 {
+  font-weight: 700;
+}
+
+.compare-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid rgb(251 191 36 / 26%);
+  border-radius: 1rem;
+  background: rgb(2 6 23 / 75%);
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.compare-frame {
+  background: #1e1b2e;
+  border-radius: 14px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 2px solid rgb(251 191 36 / 26%);
+}
+.compare-frame canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Ảnh tay mẫu thật (Cấp 2): nền trắng cho khớp ảnh, không viền tối. */
+.compare-frame-photo {
+  background: #ffffff;
+}
+.compare-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.compare-frame-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* Khung xương vẽ chồng đúng lên ảnh tay mẫu (ảnh vuông 512, canvas cùng kích thước). */
+.compare-photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.compare-note {
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: rgb(251 191 36 / 12%);
+  color: #f1f5f9;
+  font-weight: 700;
+}
+.compare-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-top: 0.35rem;
+  color: #e2e8f0;
+}
+.compare-list {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.compare-sev-high {
+  color: #ef4444;
+  font-weight: 600;
+}
+.compare-sev-medium {
+  color: #d97706;
+  font-weight: 600;
+}
+.compare-sev-low {
+  color: #ca8a04;
+  font-weight: 600;
+}
+.compare-sev-ok {
+  color: #86efac;
+}
+
+.starry-sky {
+  background:
+    radial-gradient(ellipse at 86% 14%, rgb(251 191 36 / 14%), transparent 36%),
+    radial-gradient(ellipse at 22% 16%, rgb(251 191 36 / 8%), transparent 38%),
+    radial-gradient(ellipse at 52% 20%, rgb(29 78 216 / 38%), transparent 52%),
+    linear-gradient(180deg, #040b24, #091d5e 46%, #050c22);
+}
+
+.starry-wind {
+  animation: starry-fade-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.starry-swirl-wrap {
+  transform: translate(-50%, -50%) rotate(var(--swirl-tilt, 0deg))
+    scale(0.86, 0.65);
+  opacity: 0;
+  animation: starry-swirl-enter 1.4s cubic-bezier(0.16, 1, 0.3, 1)
+    var(--swirl-enter-delay, 0s) forwards;
+}
+
+.starry-swirl-drift {
+  animation: starry-swirl-drift 10s ease-in-out infinite;
+}
+
+.starry-swirl {
+  animation: starry-orbit 54s linear infinite;
+}
+
+.starry-halo-enter {
+  animation: starry-fade-in 1.2s ease-out var(--halo-delay, 0.2s) both;
+}
+
+.starry-halo-pulse {
+  transform-origin: center;
+  animation: starry-halo-pulse 8s ease-in-out infinite;
+}
+
+.starry-twinkle {
+  animation: starry-twinkle 6.5s ease-in-out infinite alternate;
+}
+
+.starry-moon {
+  background: radial-gradient(
+    circle,
+    rgb(254 240 138 / 34%),
+    rgb(251 191 36 / 14%) 38%,
+    transparent 70%
+  );
+}
+
+.starry-moon-enter {
+  animation: starry-fade-in 1.2s ease-out 0.15s both;
+}
+
+.starry-moon-halo {
+  transform-origin: center;
+  animation: starry-halo-pulse 9.5s ease-in-out infinite;
+}
+
+@keyframes starry-swirl-enter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-8px)
+      rotate(calc(var(--swirl-tilt, 0deg) - 16deg)) scale(0.8, 0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0)
+      rotate(var(--swirl-tilt, 0deg)) scale(1, 0.76);
+  }
+}
+
+@keyframes starry-swirl-drift {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(0.99);
+  }
+  50% {
+    transform: translate(4px, -3px) scale(1.02);
+  }
+}
+
+@keyframes starry-halo-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes starry-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes starry-twinkle {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes starry-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starry-wind,
+  .starry-swirl-wrap,
+  .starry-swirl-drift,
+  .starry-swirl,
+  .starry-halo-enter,
+  .starry-halo-pulse,
+  .starry-twinkle,
+  .starry-moon-enter,
+  .starry-moon-halo {
+    animation: none;
+    opacity: 1;
+  }
+
+  .starry-swirl-wrap {
+    transform: translate(-50%, -50%) rotate(var(--swirl-tilt, 0deg))
+      scale(1, 0.76);
+  }
+}
