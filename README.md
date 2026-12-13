@@ -128,7 +128,3 @@ Launcher dùng trực tiếp Python trong hai thư mục `.venv`. Sau khi ba d�
 
 Nếu cổng `8001` đang bận, launcher sẽ thử dùng `8003` cho AI và tự cập nhật kết nối từ frontend. Trên Windows, nhấn **Ctrl+C** hoặc đóng cửa sổ CMD chạy launcher để dừng các dịch vụ do launcher mở.
 
-## Trước khi đưa mã nguồn lên GitHub
-
-Loại `backend/.env`, database cục bộ, `.venv/`, `node_modules/`, `dist/` và `.study-public/` khỏi commit. Giữ `frontend/public/images/logo.png` và `docs/images/` để GitHub hiển thị logo và ảnh demo.
-
