@@ -34,7 +34,7 @@ Signora là web luyện **Ngôn ngữ ký hiệu Mỹ (ASL)** cho người mới
 ## Cấu trúc dự án
 
 ~~~text
-signora/
+signora-adaptive-asl/
 ├── frontend/
 │   ├── src/                     # Giao diện, webcam và kết nối API
 │   └── public/                  # Logo, ảnh ký hiệu và tài nguyên tĩnh
@@ -56,7 +56,34 @@ signora/
 
 ## Cài đặt trên Windows
 
-Chuẩn bị **Python 3.11** với lệnh `py`, **Node.js 22.12 trở lên** với `npm`, và webcam để dùng phần luyện tập. Mở PowerShell tại thư mục gốc `signora` sau khi tải hoặc clone repo.
+> Launcher `dev.mjs` hiện chỉ hỗ trợ **Windows 10/11**. Trên macOS hoặc Linux, xem mục [Chạy thủ công từng dịch vụ](#chạy-thủ-công-từng-dịch-vụ).
+
+### Yêu cầu
+
+| Phần mềm | Phiên bản | Ghi chú |
+| --- | --- | --- |
+| Git | bất kỳ | Để clone repo |
+| Python | 3.11 | Cài từ [python.org](https://www.python.org/downloads/) để có sẵn lệnh `py` (Python Launcher) |
+| Node.js | 22.12 trở lên | Đi kèm `npm` |
+| Webcam | — | Dùng cho phần luyện tập |
+
+Kiểm tra nhanh trong PowerShell:
+
+~~~powershell
+py -3.11 --version
+node --version
+~~~
+
+Lần cài đầu tiên mất khoảng 5–10 phút, phần lớn là cài thư viện Python cho dịch vụ AI.
+
+### 0. Tải mã nguồn
+
+~~~powershell
+git clone https://github.com/HoaiiThuongg/signora-adaptive-asl.git
+cd signora-adaptive-asl
+~~~
+
+Các lệnh bên dưới đều chạy từ thư mục gốc `signora-adaptive-asl`.
 
 ### 1. Frontend
 
@@ -89,24 +116,36 @@ py -3.11 -m venv .venv
 Pop-Location
 ~~~
 
-Script `prepare_onnx_alphabet.py` kiểm tra tài nguyên nhận diện chữ cái và tải lại nếu cần. Mô hình từ động GestureSign cần có file `models/gesturesign/model.onnx` cùng metadata tương ứng trong thư mục AI. [Tài liệu dịch vụ AI](ai/hmi-asl-model-api/README.md)
+Script `prepare_onnx_alphabet.py` kiểm tra tài nguyên nhận diện chữ cái và chỉ tải lại khi file bị thiếu hoặc sai. Mô hình từ động GestureSign (`models/gesturesign/`) đã có sẵn trong repo, không cần tải thêm. [Tài liệu dịch vụ AI](ai/hmi-asl-model-api/README.md)
 
-### 4. Cấu hình admin nếu cần cấp mã thử nghiệm
+### 4. Cấu hình admin (chỉ cần khi cấp mã thử nghiệm)
 
-Trong thư mục gốc, chạy lệnh sau để tạo hash cho mật khẩu quản trị do bạn chọn:
+Bước này có thể bỏ qua nếu chỉ dùng phần luyện tập.
 
-~~~powershell
-Push-Location backend
-.\.venv\Scripts\python.exe -m app.core.study_admin_auth
-Pop-Location
-~~~
+1. Tạo file cấu hình từ file mẫu:
 
-Thêm hoặc cập nhật hai mục sau trong `backend/.env`. Thay `<salt>:<hash>` bằng giá trị lệnh vừa in. Cấu hình cookie sau dành cho localhost qua HTTP.
+   ~~~powershell
+   Copy-Item backend\.env.example backend\.env
+   ~~~
 
-~~~dotenv
-STUDY_ADMIN_ACCOUNTS='{"admin":"<salt>:<hash>"}'
-STUDY_ADMIN_SECURE_COOKIE=false
-~~~
+2. Tạo hash cho mật khẩu quản trị. Lệnh sẽ hỏi mật khẩu hai lần; mật khẩu phải dài **từ 12 ký tự trở lên**.
+
+   ~~~powershell
+   Push-Location backend
+   .\.venv\Scripts\python.exe -m app.core.study_admin_auth
+   Pop-Location
+   ~~~
+
+3. Mở `backend/.env` và thay `<salt>:<hash>` bằng giá trị lệnh vừa in:
+
+   ~~~dotenv
+   STUDY_ADMIN_ACCOUNTS='{"admin":"<salt>:<hash>"}'
+   STUDY_ADMIN_SECURE_COOKIE=false
+   ~~~
+
+   Khóa `"admin"` là **tên đăng nhập**; có thể đổi tên hoặc thêm nhiều tài khoản, ví dụ `'{"admin":"...","nhom5":"..."}'`. `STUDY_ADMIN_SECURE_COOKIE=false` chỉ dùng khi chạy trên localhost qua HTTP.
+
+Không commit file `backend/.env` lên Git.
 
 ## Chạy cả hệ thống
 
@@ -127,4 +166,52 @@ Launcher dùng trực tiếp Python trong hai thư mục `.venv`. Sau khi ba d�
 | [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health) | Kiểm tra trạng thái AI ở cổng mặc định |
 
 Nếu cổng `8001` đang bận, launcher sẽ thử dùng `8003` cho AI và tự cập nhật kết nối từ frontend. Trên Windows, nhấn **Ctrl+C** hoặc đóng cửa sổ CMD chạy launcher để dừng các dịch vụ do launcher mở.
+
+## Chạy thủ công từng dịch vụ
+
+Dùng cách này trên macOS/Linux hoặc khi muốn xem log riêng từng dịch vụ. Mở ba cửa sổ terminal tại thư mục gốc. Trên macOS/Linux, tạo môi trường bằng `python3.11 -m venv .venv` và thay `.\.venv\Scripts\python.exe` bằng `.venv/bin/python`.
+
+~~~powershell
+# Terminal 1 – Backend
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002 --reload
+
+# Terminal 2 – Dịch vụ AI
+cd ai\hmi-asl-model-api
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8001
+
+# Terminal 3 – Frontend
+cd frontend
+npm run dev
+~~~
+
+## Kiểm thử
+
+~~~powershell
+# Frontend
+Push-Location frontend
+npm test
+Pop-Location
+
+# Backend
+Push-Location backend
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+Pop-Location
+~~~
+
+Dịch vụ AI dùng `pytest`; xem hướng dẫn chi tiết trong [tài liệu dịch vụ AI](ai/hmi-asl-model-api/README.md#kiểm-thử).
+
+## Xử lý sự cố
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| `Thiếu ...\.venv\Scripts\python.exe` hoặc `Thiếu ...\node_modules\vite` | Chưa cài thư viện cho dịch vụ đó; làm lại bước cài đặt tương ứng ở trên. |
+| `py` không được nhận diện | Cài Python 3.11 từ python.org và chọn cài kèm Python Launcher. |
+| Báo cổng `5174` hoặc `8002` đang được dùng | Tắt chương trình đang chiếm cổng, hoặc đóng cửa sổ Signora cũ còn chạy. |
+| Trang luyện tập không hiện camera | Mở bằng `http://localhost:5174`, cho phép quyền camera trên trình duyệt và tắt ứng dụng khác đang dùng webcam. |
+| Không đăng nhập được trang admin | Kiểm tra `backend/.env` đã có `STUDY_ADMIN_ACCOUNTS` và `STUDY_ADMIN_SECURE_COOKIE=false`, rồi chạy lại launcher. |
+
+## Giấy phép và nguồn mô hình
+
+Mô hình và tài nguyên bên thứ ba giữ giấy phép gốc của chúng, ví dụ GestureSign trong `ai/hmi-asl-model-api/models/gesturesign/LICENSE`. Nhận diện điểm mốc bàn tay dùng [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0).
 
